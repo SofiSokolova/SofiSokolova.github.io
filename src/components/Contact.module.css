@@ -1,0 +1,98 @@
+.contact {
+  padding-bottom: 56px;
+  scroll-margin-top: 16px;
+}
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--band);
+  color: var(--on-band);
+}
+
+.band :focus-visible {
+  outline-color: var(--on-band);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 480px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  min-width: 0;
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 48px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.email {
+  color: var(--on-band);
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.3;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary {
+  background: #ffffff;
+  color: #12242b;
+}
+
+.secondary {
+  border: 1.5px solid var(--on-band);
+  color: var(--on-band);
+}
+
+.place {
+  margin: 0;
+  color: var(--on-band-muted);
+  font-size: 15px;
+}
+
+.pattern {
+  flex: 0 0 330px;
+  align-self: flex-start;
+}
+
+/* On narrow screens the 3 × 3 block becomes one row at the bottom of the band. */
+@media (max-width: 860px) {
+  .pattern {
+    flex: 1 1 100%;
+  }
+
+  .pattern > :nth-child(n + 4) {
+    display: none;
+  }
+}

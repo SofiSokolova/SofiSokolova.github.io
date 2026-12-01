@@ -1,0 +1,108 @@
+.pattern {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--fill);
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+}
+
+[data-color='teal'] {
+  --fill: var(--teal);
+}
+[data-color='coral'] {
+  --fill: var(--coral);
+}
+[data-color='sun'] {
+  --fill: var(--sun);
+}
+[data-color='mint'] {
+  --fill: var(--mint);
+}
+[data-color='neutral'] {
+  --fill: var(--neutral);
+}
+[data-color='paper'] {
+  --fill: var(--paper);
+}
+
+/* A quarter of a circle centred in the named corner. */
+.shape[data-shape='quarter-tl'] {
+  border-radius: 0 0 100% 0;
+  transform-origin: 0 0;
+}
+.shape[data-shape='quarter-tr'] {
+  border-radius: 0 0 0 100%;
+  transform-origin: 100% 0;
+}
+.shape[data-shape='quarter-bl'] {
+  border-radius: 0 100% 0 0;
+  transform-origin: 0 100%;
+}
+.shape[data-shape='quarter-br'] {
+  border-radius: 100% 0 0 0;
+  transform-origin: 100% 100%;
+}
+
+/* Half a circle resting on the named edge. */
+.shape[data-shape='half-top'] {
+  inset: 0 0 50% 0;
+  border-radius: 0 0 999px 999px;
+  transform-origin: 50% 0;
+}
+.shape[data-shape='half-bottom'] {
+  inset: 50% 0 0 0;
+  border-radius: 999px 999px 0 0;
+  transform-origin: 50% 100%;
+}
+.shape[data-shape='half-left'] {
+  inset: 0 50% 0 0;
+  border-radius: 0 999px 999px 0;
+  transform-origin: 0 50%;
+}
+.shape[data-shape='half-right'] {
+  inset: 0 0 0 50%;
+  border-radius: 999px 0 0 999px;
+  transform-origin: 100% 50%;
+}
+
+.shape[data-shape='circle'] {
+  inset: 18%;
+  border-radius: 50%;
+}
+.shape[data-shape='ring'] {
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, transparent 60%, var(--fill) 61%);
+}
+.shape[data-shape='diagonal'] {
+  background: linear-gradient(135deg, var(--fill) calc(50% - 0.5px), transparent calc(50% + 0.5px));
+}
+
+.animated .shape {
+  animation: pop 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--index) * 45ms + 120ms);
+}
+
+/* Only scale, no fade: if a background tab pauses the animation, the shapes still show. */
+@keyframes pop {
+  from {
+    transform: scale(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .shape {
+    animation: none;
+  }
+}

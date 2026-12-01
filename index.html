@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sofiia Sokolova · Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Full-stack developer in Tallinn with 4 years of commercial experience in TypeScript, React, Vue, Node.js (NestJS) and PostgreSQL."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e171a" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://sofisokolova.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sofisokolova.github.io/" />
+    <meta property="og:title" content="Sofiia Sokolova · Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack developer in Tallinn: TypeScript, React, Vue, Node.js (NestJS) and PostgreSQL."
+    />
+    <meta property="og:image" content="https://sofisokolova.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Apply a saved theme before the first paint, so the page doesn't flash.
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sofiia Sokolova",
+        "jobTitle": "Full-Stack Developer",
+        "url": "https://sofisokolova.github.io/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tallinn", "addressCountry": "EE" },
+        "sameAs": ["https://github.com/SofiSokolova", "https://www.linkedin.com/in/sofiia-sokolova-543121210/"],
+        "knowsAbout": ["TypeScript", "React", "Vue", "Node.js", "NestJS", "PostgreSQL"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
