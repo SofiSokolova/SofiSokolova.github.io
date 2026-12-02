@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 24px;
 }
 
@@ -82,10 +82,12 @@
   font-weight: 500;
 }
 
+/* Cards in a row are equally tall; the links sit at the bottom of each. */
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 24px;
+  margin-top: auto;
 }
 
 .links a {
